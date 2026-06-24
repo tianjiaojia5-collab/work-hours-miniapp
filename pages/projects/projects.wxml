@@ -1,0 +1,78 @@
+<view class="page project-page" style="--status-bar-height: {{statusBarHeight}}px;">
+  <view class="top-wash">
+    <view class="status-pad"></view>
+    <view class="search-row">
+      <view class="search-box">
+        <view class="search-icon"></view>
+        <input value="{{keyword}}" bindinput="onSearch" placeholder="项目名称" placeholder-class="search-placeholder" />
+      </view>
+      <view class="bell" bindtap="tapBell">
+        <view class="bell-body"></view>
+        <view class="badge">2</view>
+      </view>
+    </view>
+    <view class="stage-tabs">
+      <view wx:for="{{tabs}}" wx:key="key" class="stage-tab {{activeTab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchTab">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="project-scroll" scroll-y>
+    <view class="project-list">
+      <view class="project-card card" wx:for="{{filteredProjects}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="card-head">
+          <view class="title-wrap">
+            <view class="icon-dot"></view>
+            <text class="project-title">{{item.name}}</text>
+          </view>
+          <text class="status status-{{item.statusKey}}">{{item.status}}</text>
+        </view>
+        <view class="hairline"></view>
+        <view class="date-row">
+          <view class="date-block">
+            <text class="date-main">{{item.start}}</text>
+            <text class="date-label">开始日期</text>
+          </view>
+          <view class="date-mid">
+            <view class="dash"></view>
+            <view class="calendar-icon">
+              <view></view>
+            </view>
+            <view class="dash"></view>
+          </view>
+          <view class="date-block right">
+            <text class="date-main">{{item.end}}</text>
+            <text class="date-label">预计结束日期</text>
+          </view>
+        </view>
+        <view class="accent-line" style="width: {{item.progress}}%;"></view>
+      </view>
+      <view class="empty" wx:if="{{filteredProjects.length === 0}}">暂无项目</view>
+      <view class="scroll-space"></view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tab-item active">
+      <view class="tab-icon list"></view>
+      <text>项目</text>
+    </view>
+    <view class="tab-item">
+      <view class="tab-icon work"></view>
+      <text>工时</text>
+    </view>
+    <view class="add-btn" bindtap="openDetail">
+      <view></view>
+    </view>
+    <view class="tab-item">
+      <view class="tab-icon chart"></view>
+      <text>统计</text>
+    </view>
+    <view class="tab-item">
+      <view class="tab-icon mine"></view>
+      <text>我的</text>
+    </view>
+    <view class="home-indicator"></view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="page records-page" style="--status-bar-height: {{statusBarHeight}}px;">
+  <view class="status-pad"></view>
+  <view class="records-nav">
+    <view class="back-dark" bindtap="goBack"></view>
+    <text>申报记录</text>
+  </view>
+  <view class="record-tabs">
+    <view class="record-tab {{activeType === 'report' ? 'active' : ''}}" data-type="report" bindtap="switchType">上报记录</view>
+    <view class="record-tab {{activeType === 'miss' ? 'active' : ''}}" data-type="miss" bindtap="switchType">缺报记录</view>
+  </view>
+
+  <scroll-view class="record-scroll" scroll-y>
+    <view class="record-list">
+      <view class="month-card card" wx:for="{{currentMonths}}" wx:key="month">
+        <view class="month-head" data-index="{{index}}" bindtap="toggleMonth">
+          <text class="month-name">{{item.month}}</text>
+          <view class="total-wrap">
+            <text>{{item.total}}</text>
+            <view class="triangle {{item.open ? 'up' : ''}}"></view>
+          </view>
+        </view>
+        <view class="day-list" wx:if="{{item.open}}">
+          <view class="day-row" wx:for="{{item.days}}" wx:key="index" bindtap="openDay">
+            <text>{{item.date}}</text>
+            <view class="day-right">
+              <text>{{item.value}}</text>
+              <view wx:if="{{activeType === 'report'}}" class="chev-small"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view>

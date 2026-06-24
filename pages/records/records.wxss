@@ -1,0 +1,145 @@
+.records-page {
+  background: #f3f8f9;
+}
+
+.records-nav {
+  height: 110rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-dark {
+  width: 26rpx;
+  height: 26rpx;
+  border-left: 5rpx solid currentColor;
+  border-bottom: 5rpx solid currentColor;
+  transform: rotate(45deg);
+  color: #4d586d;
+  position: absolute;
+  left: 34rpx;
+  top: 41rpx;
+  z-index: 2;
+}
+
+.records-nav text {
+  color: #4d586d;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.record-tabs {
+  height: 108rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20rpx 124rpx 0;
+}
+
+.record-tab {
+  height: 74rpx;
+  min-width: 140rpx;
+  text-align: center;
+  color: #9ca4b3;
+  font-size: 31rpx;
+  font-weight: 800;
+  position: relative;
+}
+
+.record-tab.active {
+  color: #10bdc8;
+}
+
+.record-tab.active::after {
+  content: "";
+  width: 30rpx;
+  height: 6rpx;
+  border-radius: 8rpx;
+  background: #13bdc8;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.record-scroll {
+  height: calc(100vh - var(--status-bar-height) - 218rpx);
+}
+
+.record-list {
+  padding: 0 30rpx;
+}
+
+.month-card {
+  width: 100%;
+  margin-bottom: 20rpx;
+  padding: 0 40rpx;
+  overflow: hidden;
+}
+
+.month-head {
+  height: 102rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-name {
+  color: #4d586d;
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.total-wrap {
+  display: flex;
+  align-items: center;
+  color: #10bdc8;
+  font-size: 29rpx;
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  margin-left: 22rpx;
+  border-left: 7rpx solid transparent;
+  border-right: 7rpx solid transparent;
+  border-top: 9rpx solid #10bdc8;
+}
+
+.triangle.up {
+  border-top: 0;
+  border-bottom: 9rpx solid #10bdc8;
+}
+
+.day-list {
+  margin: 4rpx -10rpx 32rpx;
+  padding: 25rpx 40rpx;
+  border-radius: 16rpx;
+  background: #f8fafb;
+}
+
+.day-row {
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #4d586d;
+  font-size: 30rpx;
+}
+
+.day-right {
+  display: flex;
+  align-items: center;
+  color: #9ca4b3;
+  font-size: 27rpx;
+}
+
+.chev-small {
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: 24rpx;
+  border-right: 4rpx solid #9ca4b3;
+  border-bottom: 4rpx solid #9ca4b3;
+  transform: rotate(-45deg);
+}

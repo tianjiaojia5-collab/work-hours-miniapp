@@ -1,0 +1,98 @@
+<view class="page detail-page" style="--status-bar-height: {{statusBarHeight}}px;">
+  <view class="hero">
+    <view class="status-pad"></view>
+    <view class="nav-row">
+      <view class="back-white" bindtap="goBack"></view>
+    </view>
+    <view class="hero-content">
+      <view class="circle-icon">
+        <view class="monitor"></view>
+      </view>
+      <view class="hero-info">
+        <view class="hero-state">开发中</view>
+        <view class="progress-row">
+          <text>项目完成度</text>
+          <view class="progress-track">
+            <view class="progress-fill"></view>
+          </view>
+          <text class="progress-num">36%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="detail-scroll" scroll-y>
+    <view class="info-card card first-card">
+      <view class="section-title">
+        <view class="icon-dot"></view>
+        <text>变电站巡视系统</text>
+      </view>
+      <view class="intro-box">
+        <view class="intro-title">
+          <view class="stack-icon"></view>
+          <text>项目介绍:</text>
+        </view>
+        <text class="intro-copy">变电站巡视系统是为了满足变电站巡视智能化的需求进行开发</text>
+      </view>
+      <view class="timeline">
+        <view class="line"></view>
+        <view class="time-item">
+          <view class="point teal-point"></view>
+          <text class="time-label green">开始日期</text>
+          <text class="time-value">2022-08-12</text>
+        </view>
+        <view class="time-item">
+          <view class="point coral-point"></view>
+          <text class="time-label coral">预计结束</text>
+          <text class="time-value">2022-10-12</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card card member-card">
+      <view class="section-head">
+        <view class="section-title">
+          <view class="member-icon"></view>
+          <text>项目成员</text>
+        </view>
+        <text class="count">12个</text>
+      </view>
+      <view wx:for="{{members}}" wx:key="name" class="member-row">
+        <view class="avatar avatar-{{index}}"></view>
+        <view class="member-info">
+          <view class="name-row">
+            <text class="member-name">{{item.name}}</text>
+            <text class="role {{item.manager ? 'manager' : ''}}">{{item.role}}</text>
+          </view>
+          <text class="dept">{{item.dept}}</text>
+        </view>
+      </view>
+      <view class="all-members" bindtap="toggleAll">
+        <text>全部成员</text>
+        <view class="down"></view>
+      </view>
+    </view>
+
+    <view class="info-card card work-card">
+      <view class="section-head">
+        <view class="section-title">
+          <view class="clock-icon"></view>
+          <text>工时申报信息</text>
+        </view>
+        <view class="record-pill" bindtap="openRecords">
+          <text>申报记录</text>
+          <view class="chev"></view>
+        </view>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">累计已报工时:</text>
+        <text class="stat-value">84小时</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">累计缺报天数:</text>
+        <text class="stat-value">4天</text>
+      </view>
+    </view>
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

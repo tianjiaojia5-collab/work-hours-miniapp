@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/projects/projects",
+    "pages/detail/detail",
+    "pages/records/records"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#f3f8f9",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
