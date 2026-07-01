@@ -1,0 +1,15 @@
+{
+  "name": "work-hours-miniapp-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "工时小程序后台接口服务",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
